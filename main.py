@@ -1,8 +1,10 @@
 print("------------------------------------------")
+print("-------- Registro de ventas --------------")
+print("------------------------------------------")
 
 # Validar nombre (que no sea vacío ni solo números)
 while True:
-    nombres = input("Nombre del cliente: ").strip()
+    nombres = input("Nombre del cliente: ").strip().capitalize()
     if nombres == "":
         print("El nombre no puede estar vacío.")
     elif nombres.isnumeric():
