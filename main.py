@@ -66,7 +66,7 @@ while True:
     print("------------------------------------------")
     continuar= input("¿Deseas registrar otro puducto? (si/no) ")
     if continuar == "no":
-        print("Gracias por su cumpra")
+        print("Gracias por su compra")
         break
     elif continuar == "si":
         print("sigue")
