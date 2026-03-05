@@ -1,72 +1,84 @@
-while True:    
-    print("------------------------------------------")
-    print("-------- Registro de ventas --------------")
-    print("------------------------------------------")
+def validate_name(nombre):
+    if nombre == "":
+        print("El nombre no puede estar vacio") 
+        return False
+    elif nombre.isnumeric():
+        print("El nombre no puede ser solo numero")
+        return False
+    return True
+                
 
-    # Validar nombre (que no sea vacío ni solo números)
-    while True:
-        nombres = input("Nombre del cliente: ").strip().capitalize()
-        if nombres == "":
-            print("El nombre no puede estar vacío.")
-        elif nombres.isnumeric():
-            print("El nombre no puede ser solo números.")
-        else:
-            break
+                                                                
+def validate_precio(precio_unitario):
+    if precio_unitario < 0:
+        print("El numero no puede ser negativo")
+        return False
+    return True
+                
 
-    # Validar precio (solo números)
-    while True:
-        try:
-            precio = float(input("Precio del producto: "))
-            if precio < 0:
-                print("El precio no puede ser negativo.")
+def validate_cantidad(cantida_compra):
+    if cantida_compra < 0:
+        print("La cantidad debe de ser mayor a 0")
+        return False
+    return True
+
+        
+print("""
+------------Registro de ventas------------
+1.Registrar un nuevo producto
+2.salir
+""")  
+try:   
+    opcion = int(input("Que accion deseas realizar: "))
+            
+    
+    match opcion:
+        case 1: 
+            
+            while True:
+                nombre = input("Nombre del cliente: ")
+                if validate_name(nombre):
+                    break
+            
+            while True:   
+                precio_unitario = float(input("Precio del producto: "))
+                if validate_precio(precio_unitario):
+                    break
+            
+            while True:
+                cantida_compra = int(input("Ingrese la cantiadad de compra: "))
+                if validate_cantidad(cantida_compra):
+                    break
+            
+
+            vip = input("Eres vip ? si/no: ").strip().lower()
+            
+            descuento = 10
+            subtotal = precio_unitario*cantida_compra
+            
+            if vip == "si":
+                total = subtotal - (subtotal*descuento)/100
             else:
-                break
-        except ValueError:
-            print("Error: Debes ingresar un número válido para el precio.")
+                total = subtotal
+            
+                    
+            
+            print("---------------------------------------")
+            print("--------------Factura------------------")
+            print("---------------------------------------")
+            
+            print(f"Nombre del cliente {nombre}")
+            print(f"Precio del producto {precio_unitario}")
+            print(f"Cantidad de compra del producto {cantida_compra}")
+            print(f"Es cliente vip? {vip}")
+            print(f"Total a pagar es de: {total}")
+            
+        case 2:
+            print("Saliendo del sistema...")
 
-    # Validar cantidad (solo enteros)
-    while True:
-        try:
-            cantidad_compra = int(input("Ingresa la cantidad comprada: "))
-            if cantidad_compra <= 0:
-                print("La cantidad debe ser mayor que 0.")
-            else:
-                break
-        except ValueError:
-            print("Error: Debes ingresar un número entero válido.")
 
-    # Validar VIP (solo si o no)
-    while True:
-        vip_input = input("¿Eres VIP? (si/no): ").strip().lower()
-        if vip_input == "si":
-            vip = True
-            break
-        elif vip_input == "no":
-            vip = False
-            break
-        else:
-            print("Respuesta inválida. Escribe 'si' o 'no'.")
-
-    # Cálculos
-    descuento = 10
-    subtotal = precio * cantidad_compra
-
-    if vip:
-        print("Se aplica descuento VIP del 10%")
-        total = subtotal - (subtotal * descuento) / 100
-    else:
-        total = subtotal
-
-    print("------------------------------------------")
-    print("Cliente:", nombres)
-    print("Precio:", precio)
-    print("Cantidad:", cantidad_compra)
-    print("Es VIP?:", "Sí" if vip else "No")
-    print("Total a pagar: $", round(total, 2))
-    print("------------------------------------------")
-    continuar= input("¿Deseas registrar otro puducto? (si/no) ")
-    if continuar == "no":
-        print("Gracias por su compra")
-        break
-    elif continuar == "si":
-        print("sigue")
+        case _:
+            print("Opción inválida")
+                        
+except ValueError:
+        print("ERROR")
